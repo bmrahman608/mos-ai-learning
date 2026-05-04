@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confusion Matrix for MOS Gas Sensors</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link " href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link active" href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+  <div class="nav-title">Advanced Stage 5 pages</div>
+  <a class="nav-link" href="validation-stratified-kfold.html"><span>Stratified K-Fold</span><small>CV</small></a>
+  <a class="nav-link" href="metric-f1-score.html"><span>F1-Score</span><small>F1</small></a>
+  <a class="nav-link" href="metric-auc-roc.html"><span>AUC-ROC</span><small>AUC</small></a>
+  <a class="nav-link" href="metric-confusion-matrix.html"><span>Confusion Matrix</span><small>CM</small></a>
+  <a class="nav-link" href="metric-false-positives.html"><span>False Positives</span><small>FP</small></a>
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    <p>100% completed</p>
+  </div>
+</aside>
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Advanced Stage 5 · Core Metric</span>
+      <h2>The confusion matrix shows exactly which gases are being confused.</h2>
+      <p>For MOS sensor arrays, the confusion matrix is one of the most important validation tools because cross-sensitivity often causes one gas to be mistaken for another.</p>
+      <div class="cta-row">
+        <a class="button ghost" href="advanced.html#stage5-validation">← Back to Advanced validation</a>
+        <a class="button" href="#meaning">Learn this metric</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Advanced Stage 5 metric navigator</h3>
+          <p>Move between validation and performance-metric detail pages.</p>
+        </div>
+      </div>
+      <div class="validation-concept-map">
+        <a class="validation-concept-card" href="validation-stratified-kfold.html"><b>Stratified K-Fold</b><span>CV</span></a>
+<a class="validation-concept-card" href="metric-f1-score.html"><b>F1-Score</b><span>Metric</span></a>
+<a class="validation-concept-card" href="metric-auc-roc.html"><b>AUC-ROC</b><span>Metric</span></a>
+<a class="validation-concept-card active" href="metric-confusion-matrix.html"><b>Confusion Matrix</b><span>Metric</span></a>
+<a class="validation-concept-card" href="metric-false-positives.html"><b>False Positives</b><span>Risk</span></a>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <div class="section-head">
+        <div>
+          <h3>Meaning and use in MOS-AI validation</h3>
+          <p><span class="validation-badge">Confusion Matrix</span></p>
+        </div>
+      </div>
+      <div class="grid">
+        
+        <div class="card span-6">
+          <h4>What it means</h4>
+          <p>Rows usually represent true gas classes, and columns represent predicted gas classes. The diagonal shows correct predictions, while off-diagonal cells show errors.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Why it matters in MOS technology</h4>
+          <p>MOS sensors often respond to multiple gases. A confusion matrix reveals whether ethanol is mistaken for ethylene, acetone is mistaken for ethanol, or NO₂ causes false target alarms.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>How to use it</h4>
+          <p>After cross-validation or test prediction, calculate the confusion matrix and inspect off-diagonal cells. Normalize it by true labels when class counts are imbalanced.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Common mistake</h4>
+          <p>A single accuracy value hides which gases fail. Always inspect the matrix before claiming selectivity.</p>
+        </div>
+        
+        
+        <div class="card span-12">
+          <h4>Simple confusion matrix layout</h4>
+          <div class="confusion-mini">
+            <div></div><div class="head">Predicted A</div><div class="head">Predicted B</div>
+            <div class="head">True A</div><div>Correct A</div><div>A → B error</div>
+            <div class="head">True B</div><div>B → A error</div><div>Correct B</div>
+          </div>
+          <div class="note">
+            <strong>Interpretation:</strong> In MOS gas sensing, off-diagonal cells reveal which gases are chemically or statistically similar to the model.
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Formulas and interpretation rules</h3>
+          <p>Use these rules when reporting MOS gas-classification performance.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="formula">Diagonal cells = correct classification</div>
+<div class="formula">Off-diagonal cells = misclassification</div>
+<div class="formula">Row-normalized matrix = error rate per true gas class</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>MOS sensor examples</h3>
+          <p>These examples show how the metric is used in practical MOS sensor AI studies.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Check whether interfering VOCs trigger ethylene alarms.</li>
+<li>Check whether low-concentration samples are confused with clean air.</li>
+<li>Check whether humidity-shifted samples are misclassified.</li>
+        </ul>
+        <div class="note good">
+          <strong>Practical advice:</strong> Report metrics together, not alone. A reliable MOS-AI model should show strong F1-score,
+          acceptable AUC-ROC, low false positives, and a confusion matrix with limited off-diagonal errors.
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="advanced.html#stage5-validation">← Back to Advanced validation</a>
+      <a class="button" href="intro.html">Restart Course →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Advanced Stage 5 · Confusion Matrix</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

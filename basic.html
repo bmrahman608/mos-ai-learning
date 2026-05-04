@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Level | MOS-AI Learning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link active" href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link " href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link " href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:33%"></div></div>
+    <p>33% completed</p>
+  </div>
+</aside>
+
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Basic Level · Stage 1</span>
+      <h2>Understand MOS sensor data before using AI.</h2>
+      <p>
+        This page is for non-IT researchers. You will learn what MOS gas-sensor data looks like,
+        why baseline correction is necessary, how Z-score standardization works, and how time-series segmentation prepares curves for machine learning.
+      </p>
+      <div class="cta-row">
+        <a class="button" href="#workflow">Start the foundation</a>
+        <a class="button ghost" href="intermediate.html">Next: Intermediate →</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Where AI starts in MOS technology</h3>
+          <p>AI does not start from a model. It starts from reliable sensor signals.</p>
+        </div>
+      </div>
+      <div class="path-row">
+        <a class="path-card active" href="basic.html" aria-label="Open Basic level page">
+          <b>Basic</b>
+          <p>Clean the raw response curve and make every feature comparable.</p>
+        </a>
+        <a class="path-card" href="intermediate.html" aria-label="Open Intermediate level page">
+          <b>Intermediate</b>
+          <p>Extract features, reduce dimensions, and balance difficult classes.</p>
+        </a>
+        <a class="path-card" href="advanced.html" aria-label="Open Advanced level page">
+          <b>Advanced</b>
+          <p>Train SVM, Random Forest, or HD-CNN and validate performance.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-head">
+        <div>
+          <h3>Stage 1 — Data Acquisition & Pre-processing</h3>
+          <p>The target is to transform raw resistance curves into clean, comparable, machine-readable signals.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-6" id="raw-data-collection">
+          <div class="stage-number">1</div>
+          <h4>Raw data collection</h4>
+          <p>MOS sensors typically produce resistance or conductance values over time. A gas exposure normally contains baseline, response, saturation, and recovery regions.</p>
+          <div class="note"><strong>Simple explanation:</strong> The signal curve is like a fingerprint. Different gases can produce different response strength, curve shape, response time, and recovery behavior.</div>
+          <div class="tag-row">
+            <a class="tag tag-link" href="resistance.html" title="Open Resistance detailed page">Resistance</a><a class="tag tag-link" href="conductance.html" title="Open Conductance detailed page">Conductance</a><a class="tag tag-link" href="response-time.html" title="Open Response time detailed page">Response time</a><a class="tag tag-link" href="recovery.html" title="Open Recovery detailed page">Recovery</a><a class="tag tag-link" href="humidity-drift.html" title="Open Humidity drift detailed page">Humidity drift</a>
+          </div>
+          <div class="note good"><strong>New:</strong> Click each concept tag to open its detailed explanation page.</div>
+        </div>
+
+        <div class="card span-6">
+          <h4>Interactive MOS signal</h4>
+          <div class="demo-panel">
+            <svg class="signal" viewBox="0 0 500 260" role="img" aria-label="Simulated gas sensor signal">
+              <line x1="35" y1="220" x2="470" y2="220" stroke="rgba(255,255,255,.22)" />
+              <line x1="35" y1="30" x2="35" y2="220" stroke="rgba(255,255,255,.22)" />
+              <path id="signalPath" fill="none" stroke="#5dd8ff" stroke-width="5" stroke-linecap="round" />
+              <text x="38" y="24" fill="#a9b8cc" font-size="14">Resistance / Response</text>
+              <text x="410" y="245" fill="#a9b8cc" font-size="14">Time</text>
+            </svg>
+            <div class="controls">
+              <label for="driftRange">Baseline drift</label>
+              <input id="driftRange" type="range" min="0" max="60" value="20" />
+              <label for="responseRange">Gas response strength</label>
+              <input id="responseRange" type="range" min="20" max="120" value="78" />
+              <p>Increase drift to see why baseline correction is necessary before AI training.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card span-4" id="baseline-correction">
+          <h4>Baseline correction</h4>
+          <p>Baseline correction removes slow changes that are not caused by the target gas. Without correction, the model may learn unstable drift instead of gas chemistry.</p>
+          <div class="formula">Response = (R - R₀) / R₀</div>
+        </div>
+
+        <div class="card span-4" id="standardization">
+          <h4>Z-score standardization</h4>
+          <p>Z-score scaling puts all features on a comparable scale. This is essential for PCA, PLS-DA, SVM, and many distance-based models.</p>
+          <div class="formula">z = (x - mean) / standard deviation</div>
+        </div>
+
+        <div class="card span-4" id="time-series-segmentation">
+          <h4>Time-series segmentation</h4>
+          <p>Segmentation cuts a full sensor curve into useful time windows. This is especially important for HD-CNN because deep learning models learn from curve shape.</p>
+          <div class="tag-row">
+            <a class="tag tag-link" href="#baseline-window" title="Open Baseline window details">Baseline window</a>
+            <a class="tag tag-link" href="#exposure-window" title="Open Exposure window details">Exposure window</a>
+            <a class="tag tag-link" href="#recovery-window" title="Open Recovery window details">Recovery window</a>
+          </div>
+          <div class="note good"><strong>New:</strong> Click each window tag to learn how that signal region is used for MOS-AI feature development.</div>
+        </div>
+
+        <div class="card span-12 table-wrap">
+          <h4>Beginner checklist before AI modeling</h4>
+          <table>
+            <thead><tr><th>Check</th><th>Why it matters</th><th>Practical example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Stable baseline</strong></td><td>Reduces false learning from drift.</td><td>Wait until resistance reaches a stable value before gas injection.</td></tr>
+              <tr><td><strong>Same sampling rate</strong></td><td>Models need consistent time structure.</td><td>Use the same time interval for all sensor measurements.</td></tr>
+              <tr><td><strong>Correct labels</strong></td><td>Wrong gas labels destroy supervised learning.</td><td>Confirm gas name, concentration, humidity, and temperature for every run.</td></tr>
+              <tr><td><strong>Clean preprocessing</strong></td><td>Improves PCA, PLS-DA, SVM, and HD-CNN reliability.</td><td>Apply baseline correction and Z-score scaling inside the ML workflow.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="segmentation-details">
+      <div class="section-head">
+        <div>
+          <h3>Detailed guide to time-series segmentation windows</h3>
+          <p>
+            A full MOS sensor curve should not be treated as one vague signal. Dividing the curve into baseline,
+            exposure, and recovery windows helps you extract cleaner features and gives deep learning models better temporal structure.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-4" id="baseline-window">
+          <div class="stage-number">B</div>
+          <h4>Baseline window</h4>
+          <p>
+            The baseline window is the region before target gas injection, usually measured under clean air,
+            dry air, synthetic air, or another carrier gas.
+          </p>
+          <div class="note">
+            <strong>Main purpose:</strong> Estimate the initial sensor state, R₀ or G₀, and check whether the sensor is stable before gas exposure.
+          </div>
+          <div class="formula">Baseline stability = standard deviation of R₀ / mean R₀</div>
+          <ul>
+            <li>Used to calculate normalized response such as ΔR/R₀ or ΔG/G₀.</li>
+            <li>Used to detect drift before the gas pulse starts.</li>
+            <li>Unstable baseline can make response time and sensitivity unreliable.</li>
+          </ul>
+        </div>
+
+        <div class="card span-4" id="exposure-window">
+          <div class="stage-number">E</div>
+          <h4>Exposure window</h4>
+          <p>
+            The exposure window is the region where the target gas reaches the sensor and the signal changes
+            due to gas adsorption, surface reaction, and charge-transfer effects.
+          </p>
+          <div class="note">
+            <strong>Main purpose:</strong> Extract gas-response strength and kinetic features that reveal gas identity and concentration.
+          </div>
+          <div class="formula">Response feature = max(|R - R₀| / R₀)</div>
+          <ul>
+            <li>Used to extract maximum response, t50/t90, initial slope, and area under the response curve.</li>
+            <li>Very useful for distinguishing gases with similar final response but different reaction rates.</li>
+            <li>For HD-CNN, this window can be used directly as a time-series input.</li>
+          </ul>
+        </div>
+
+        <div class="card span-4" id="recovery-window">
+          <div class="stage-number">R</div>
+          <h4>Recovery window</h4>
+          <p>
+            The recovery window is the region after target gas is removed and clean air or carrier gas is reintroduced.
+            The signal should move back toward the original baseline.
+          </p>
+          <div class="note">
+            <strong>Main purpose:</strong> Evaluate reversibility, desorption behavior, memory effect, and repeatability.
+          </div>
+          <div class="formula">Recovery ratio = recovered signal change / original response change × 100%</div>
+          <ul>
+            <li>Used to calculate recovery time, residual signal, recovery slope, and incomplete recovery.</li>
+            <li>Important for repeated gas pulses and long-term sensor use.</li>
+            <li>Slow or incomplete recovery can become an AI feature, but it may also indicate drift or poisoning.</li>
+          </ul>
+        </div>
+
+        <div class="card span-12 table-wrap">
+          <h4>How each window becomes AI input</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Window</th>
+                <th>What to extract</th>
+                <th>Why it helps classification</th>
+                <th>Common risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Baseline window</strong></td>
+                <td>R₀, G₀, baseline noise, drift rate</td>
+                <td>Improves normalization and checks whether the signal is trustworthy.</td>
+                <td>Short or unstable baseline causes wrong response values.</td>
+              </tr>
+              <tr>
+                <td><strong>Exposure window</strong></td>
+                <td>Maximum response, t90, slope, AUC, short-window pattern</td>
+                <td>Captures gas-specific sensitivity and reaction kinetics.</td>
+                <td>Gas mixing delay can distort true response time.</td>
+              </tr>
+              <tr>
+                <td><strong>Recovery window</strong></td>
+                <td>Recovery time, residual response, recovery slope, memory effect</td>
+                <td>Captures reversibility and desorption behavior.</td>
+                <td>Incomplete recovery may affect the next gas pulse.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="example">
+      <div class="section-head">
+        <div>
+          <h3>Example section</h3>
+          <p>Study the examples first, then try to write your own version in the Coding Practice section.</p>
+        </div>
+      </div>
+      <div class="example-grid">
+        <div class="example-card">
+          <h4>Example 1 — Baseline correction + Z-score</h4>
+          <p>This example converts raw resistance into normalized response and scales it for AI.</p>
+          <pre><code># Example: baseline correction and standardization
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+df = pd.read_csv("mos_raw_signal.csv")
+
+baseline = df[df["time"] < 30]
+r0 = baseline["sensor_1"].mean()
+
+df["sensor_1_delta"] = (df["sensor_1"] - r0) / r0
+
+scaler = StandardScaler()
+df["sensor_1_z"] = scaler.fit_transform(df[["sensor_1_delta"]])
+
+print(df.head())</code></pre>
+        </div>
+
+        <div class="example-card">
+          <h4>Example 2 — Time-series segmentation</h4>
+          <p>This example cuts a long MOS response curve into fixed-size windows.</p>
+          <pre><code># Example: segment a MOS sensor signal
+import numpy as np
+
+def segment_signal(signal, window_size=300, step=100):
+    windows = []
+    for start in range(0, len(signal) - window_size + 1, step):
+        end = start + window_size
+        windows.append(signal[start:end])
+    return np.array(windows)
+
+windows = segment_signal(df["sensor_1_delta"].values)
+print(windows.shape)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="coding-practice">
+      <div class="section-head">
+        <div>
+          <h3>Coding Practice</h3>
+          <p>Write your code in the box. The checker will inspect whether the key components are included.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="practice-layout">
+          <div>
+            <label for="challengeSelect"><strong>Select a basic challenge</strong></label>
+            <select class="challenge-select" id="challengeSelect" data-page="basic">
+              <option value="basic_baseline">Baseline correction challenge</option>
+              <option value="basic_segmentation">Time-series segmentation challenge</option>
+            </select>
+            <textarea class="practice-editor" id="codeEditor" spellcheck="false"></textarea>
+            <div class="editor-actions">
+              <button id="checkCodeBtn">Check my code</button>
+              <button class="ghost" id="loadHintBtn">Load starter hint</button>
+              <button class="ghost" id="clearCodeBtn">Clear</button>
+            </div>
+          </div>
+          <div>
+            <h4>Checker result</h4>
+            <div class="result-box" id="checkerResult">
+              Choose a challenge, write code, and press <strong>Check my code</strong>.
+              <div class="note warning">
+                <strong>Important:</strong> This browser checker does not execute Python. It checks whether your code contains the required logic and key functions.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+<section id="quiz">
+      <div class="section-head">
+        <div>
+          <h3>Basic level mini quiz</h3>
+          <p>Click the correct answer.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="quiz-item">
+          <strong>1. What is the main purpose of baseline correction?</strong>
+          <div class="quiz-options">
+            <button class="option" data-correct="false">To randomly increase the number of samples.</button>
+            <button class="option" data-correct="true">To remove slow background drift not caused by the gas.</button>
+            <button class="option" data-correct="false">To replace model validation.</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <strong>2. Why is Z-score standardization important?</strong>
+          <div class="quiz-options">
+            <button class="option" data-correct="true">It puts different features on a comparable scale.</button>
+            <button class="option" data-correct="false">It removes all noise automatically.</button>
+            <button class="option" data-correct="false">It converts any model into a deep learning model.</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="intro.html">← Opening Page</a>
+      <a class="button" href="intermediate.html">Next: Intermediate →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Basic Level · Stage 1</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

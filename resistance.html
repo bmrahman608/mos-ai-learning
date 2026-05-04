@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resistance in MOS Gas Sensors</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link active" href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link " href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link " href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+  <div class="nav-title">Basic concept pages</div>
+  <a class="nav-link" href="resistance.html"><span>Resistance</span><small>R</small></a>
+  <a class="nav-link" href="conductance.html"><span>Conductance</span><small>G</small></a>
+  <a class="nav-link" href="response-time.html"><span>Response Time</span><small>t90</small></a>
+  <a class="nav-link" href="recovery.html"><span>Recovery</span><small>Back</small></a>
+  <a class="nav-link" href="humidity-drift.html"><span>Humidity Drift</span><small>RH</small></a>
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:33%"></div></div>
+    <p>33% completed</p>
+  </div>
+</aside>
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Basic Concept · Resistance</span>
+      <h2>Resistance is the main electrical signal of many MOS gas sensors.</h2>
+      <p>In MOS gas sensing, resistance changes because target gases modify the surface charge state of the oxide. AI models often begin by learning patterns from resistance changes over time.</p>
+      <div class="cta-row">
+        <a class="button ghost" href="basic.html#raw-data-collection">← Back to Basic Level</a>
+        <a class="button" href="#meaning">Learn this concept</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Basic concept navigator</h3>
+          <p>Move between the key MOS signal concepts connected to the Basic page.</p>
+        </div>
+      </div>
+      <div class="detail-nav-grid">
+        <a class="detail-nav-card active" href="resistance.html"><b>Resistance</b><span>Raw signal</span></a>
+<a class="detail-nav-card" href="conductance.html"><b>Conductance</b><span>1/R view</span></a>
+<a class="detail-nav-card" href="response-time.html"><b>Response Time</b><span>Speed</span></a>
+<a class="detail-nav-card" href="recovery.html"><b>Recovery</b><span>Return</span></a>
+<a class="detail-nav-card" href="humidity-drift.html"><b>Humidity Drift</b><span>Real world</span></a>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <div class="section-head">
+        <div>
+          <h3>Meaning and use in MOS technology</h3>
+          <p>This section explains the concept in sensor language first, then connects it to AI feature development.</p>
+        </div>
+      </div>
+
+      <div class="concept-hero-grid">
+        <div class="card">
+          <h4>Quick understanding</h4>
+          <div class="info-stack">
+            
+        <div class="info-chip">
+          <b>Meaning</b>
+          <p>Electrical opposition to current flow through the sensing layer.</p>
+        </div>
+        
+
+        <div class="info-chip">
+          <b>MOS use</b>
+          <p>Most chemiresistive MOS sensors monitor resistance change during gas exposure.</p>
+        </div>
+        
+
+        <div class="info-chip">
+          <b>AI role</b>
+          <p>Raw resistance, normalized resistance, and resistance-derived features can be used as model inputs.</p>
+        </div>
+        
+          </div>
+        </div>
+
+        <div class="equation-card">
+          <h4>Common response formulas</h4>
+          <p style="color:var(--muted)">These are common practical forms used when preparing MOS sensor data.</p>
+          <div class="formula">Reducing gas, n-type example: Response = R_air / R_gas</div>
+<div class="formula">Oxidizing gas, n-type example: Response = R_gas / R_air</div>
+<div class="formula">Normalized change: ΔR/R₀ = (R - R₀) / R₀</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Detailed explanation</h3>
+          <p>Use these points when interpreting MOS curves, writing reports, or designing AI features.</p>
+        </div>
+      </div>
+      <div class="grid">
+        
+        <div class="card span-6">
+          <h4>What resistance means</h4>
+          <p>Resistance, R, indicates how difficult it is for electrons or holes to move through the metal oxide sensing material. In many MOS sensors, the gas reaction at the surface changes the charge carrier concentration, which changes R.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Why resistance changes during gas exposure</h4>
+          <p>For n-type oxides such as SnO₂, In₂O₃, WO₃, or ZnO, oxygen adsorption can trap electrons and increase resistance in air. Reducing gases may return electrons to the oxide and decrease resistance, while oxidizing gases may withdraw more electrons and increase resistance. For p-type oxides, the direction is often opposite.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>How it is used</h4>
+          <p>Resistance is used to calculate sensor response, baseline stability, response/recovery kinetics, and drift. It is also the original signal from which time-series AI models can learn directly.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Common mistake</h4>
+          <p>Comparing raw resistance values from different sensors can be misleading because film thickness, electrode geometry, grain connectivity, temperature, and humidity can all change the absolute resistance.</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>How this becomes an AI feature</h3>
+          <p>In AI development, the concept becomes a numerical input that the model can learn from.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Initial baseline resistance R₀</li>
+<li>Maximum resistance change</li>
+<li>ΔR/R₀ curve</li>
+<li>Slope of resistance change</li>
+<li>Resistance drift before exposure</li>
+        </ul>
+        <div class="note good">
+          <strong>Practical advice:</strong> Save the raw time-series signal and the extracted features together.
+          This allows you to compare classical ML models with time-series deep learning models later.
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="basic.html#raw-data-collection">← Back to Basic</a>
+      <a class="button" href="intermediate.html">Continue to Intermediate →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Basic Concept · Resistance</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

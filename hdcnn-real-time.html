@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time HD-CNN for MOS Sensors</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link " href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link active" href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+  <div class="nav-title">Advanced Stage 4 pages</div>
+  <a class="nav-link" href="svm-small-data.html"><span>Small Data</span><small>SVM</small></a>
+  <a class="nav-link" href="svm-feature-vectors.html"><span>Feature Vectors</span><small>SVM</small></a>
+  <a class="nav-link" href="svm-clear-boundaries.html"><span>Clear Boundaries</span><small>SVM</small></a>
+  <a class="nav-link" href="rf-interpretable.html"><span>Interpretable</span><small>RF</small></a>
+  <a class="nav-link" href="rf-robust.html"><span>Robust</span><small>RF</small></a>
+  <a class="nav-link" href="rf-feature-ranking.html"><span>Feature Ranking</span><small>RF</small></a>
+  <a class="nav-link" href="hdcnn-time-series.html"><span>Time-Series</span><small>CNN</small></a>
+  <a class="nav-link" href="hdcnn-sensor-array.html"><span>Sensor Array</span><small>CNN</small></a>
+  <a class="nav-link" href="hdcnn-real-time.html"><span>Real-Time</span><small>CNN</small></a>
+  <a class="nav-link" href="hyperparameter-tuning-detail.html"><span>Hyperparameter Tuning</span><small>Tune</small></a>
+  <a class="nav-link" href="early-stopping-detail.html"><span>Early Stopping</span><small>Stop</small></a>
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    <p>100% completed</p>
+  </div>
+</aside>
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Advanced Stage 4 · HD-CNN</span>
+      <h2>Real-time learning means classifying gas identity while the signal is still evolving.</h2>
+      <p>For safety monitoring or process control, the model should not always wait for full saturation. Early response windows can support faster decisions.</p>
+      <div class="cta-row">
+        <a class="button ghost" href="advanced.html#workflow">← Back to Advanced</a>
+        <a class="button" href="#meaning">Learn this concept</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Advanced Stage 4 concept navigator</h3>
+          <p>Move between model-selection, training, and HD-CNN concept pages.</p>
+        </div>
+      </div>
+      <div class="advanced-concept-map">
+        <a class="advanced-concept-card" href="svm-small-data.html"><b>Small Data</b><span>SVM</span></a>
+<a class="advanced-concept-card" href="svm-feature-vectors.html"><b>Feature Vectors</b><span>SVM</span></a>
+<a class="advanced-concept-card" href="svm-clear-boundaries.html"><b>Clear Boundaries</b><span>SVM</span></a>
+<a class="advanced-concept-card" href="rf-interpretable.html"><b>Interpretable</b><span>Random Forest</span></a>
+<a class="advanced-concept-card" href="rf-robust.html"><b>Robust</b><span>Random Forest</span></a>
+<a class="advanced-concept-card" href="rf-feature-ranking.html"><b>Feature Ranking</b><span>Random Forest</span></a>
+<a class="advanced-concept-card" href="hdcnn-time-series.html"><b>Time-Series</b><span>HD-CNN</span></a>
+<a class="advanced-concept-card" href="hdcnn-sensor-array.html"><b>Sensor Array</b><span>HD-CNN</span></a>
+<a class="advanced-concept-card active" href="hdcnn-real-time.html"><b>Real-Time</b><span>HD-CNN</span></a>
+<a class="advanced-concept-card" href="hyperparameter-tuning-detail.html"><b>Hyperparameter Tuning</b><span>Training</span></a>
+<a class="advanced-concept-card" href="early-stopping-detail.html"><b>Early Stopping</b><span>Training</span></a>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <div class="section-head">
+        <div>
+          <h3>Meaning and use in MOS-AI</h3>
+          <p><span class="model-badge">HD-CNN</span></p>
+        </div>
+      </div>
+      <div class="grid">
+        
+        <div class="card span-6">
+          <h4>What real-time means</h4>
+          <p>Real-time classification uses partial or streaming sensor data to predict gas identity before the full response finishes.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Why it matters</h4>
+          <p>Fast decisions are important for leak detection, alarms, breath analysis, and industrial monitoring.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>How to use it</h4>
+          <p>Train the model on short windows such as the first 5, 10, or 30 seconds after gas exposure, then compare accuracy versus decision time.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Common mistake</h4>
+          <p>Early windows may reduce accuracy. Always report the trade-off between speed and reliability.</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Practical rules</h3>
+          <p>Use these rules when applying the concept to MOS sensor model training.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="formula">Use short-window inputs</div>
+<div class="formula">Compare decision time</div>
+<div class="formula">Report early-window F1-score</div>
+<div class="formula">Monitor false positives</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>How this supports model development</h3>
+          <p>These are the practical benefits for MOS gas-sensor AI systems.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Fast gas prediction</li>
+<li>Early warning</li>
+<li>Streaming classification</li>
+<li>Speed–accuracy trade-off analysis</li>
+        </ul>
+        <div class="note good">
+          <strong>Practical advice:</strong> Always connect training choices to validation results.
+          A useful Advanced-stage model should improve F1-score, reduce false positives, and maintain a reliable confusion matrix.
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="advanced.html#workflow">← Back to Advanced</a>
+      <a class="button" href="intro.html">Restart Course →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Advanced Stage 4 · HD-CNN</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

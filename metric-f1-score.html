@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1-Score for MOS Gas Classification</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link " href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link active" href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+  <div class="nav-title">Advanced Stage 5 pages</div>
+  <a class="nav-link" href="validation-stratified-kfold.html"><span>Stratified K-Fold</span><small>CV</small></a>
+  <a class="nav-link" href="metric-f1-score.html"><span>F1-Score</span><small>F1</small></a>
+  <a class="nav-link" href="metric-auc-roc.html"><span>AUC-ROC</span><small>AUC</small></a>
+  <a class="nav-link" href="metric-confusion-matrix.html"><span>Confusion Matrix</span><small>CM</small></a>
+  <a class="nav-link" href="metric-false-positives.html"><span>False Positives</span><small>FP</small></a>
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    <p>100% completed</p>
+  </div>
+</aside>
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Advanced Stage 5 · Core Metric</span>
+      <h2>F1-score balances false alarms and missed detections.</h2>
+      <p>F1-score is useful when MOS gas datasets are imbalanced or when both false positives and false negatives are important.</p>
+      <div class="cta-row">
+        <a class="button ghost" href="advanced.html#stage5-validation">← Back to Advanced validation</a>
+        <a class="button" href="#meaning">Learn this metric</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Advanced Stage 5 metric navigator</h3>
+          <p>Move between validation and performance-metric detail pages.</p>
+        </div>
+      </div>
+      <div class="validation-concept-map">
+        <a class="validation-concept-card" href="validation-stratified-kfold.html"><b>Stratified K-Fold</b><span>CV</span></a>
+<a class="validation-concept-card active" href="metric-f1-score.html"><b>F1-Score</b><span>Metric</span></a>
+<a class="validation-concept-card" href="metric-auc-roc.html"><b>AUC-ROC</b><span>Metric</span></a>
+<a class="validation-concept-card" href="metric-confusion-matrix.html"><b>Confusion Matrix</b><span>Metric</span></a>
+<a class="validation-concept-card" href="metric-false-positives.html"><b>False Positives</b><span>Risk</span></a>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <div class="section-head">
+        <div>
+          <h3>Meaning and use in MOS-AI validation</h3>
+          <p><span class="validation-badge">F1-Score</span></p>
+        </div>
+      </div>
+      <div class="grid">
+        
+        <div class="card span-6">
+          <h4>What it means</h4>
+          <p>F1-score is the harmonic mean of precision and recall. Precision measures how many predicted positives are correct. Recall measures how many real positives are detected.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Why it matters in MOS technology</h4>
+          <p>A model can show high accuracy by mostly predicting the majority gas class. F1-score is more informative when target gases or hazardous gases are minority classes.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>How to use it</h4>
+          <p>Use macro-F1 to give equal weight to each gas class. Use weighted-F1 when the sample distribution should influence the score.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Common mistake</h4>
+          <p>Accuracy alone can hide poor minority-class detection. Always check F1-score with the confusion matrix.</p>
+        </div>
+        
+        
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Formulas and interpretation rules</h3>
+          <p>Use these rules when reporting MOS gas-classification performance.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="formula">Precision = TP / (TP + FP)</div>
+<div class="formula">Recall = TP / (TP + FN)</div>
+<div class="formula">F1 = 2 × Precision × Recall / (Precision + Recall)</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>MOS sensor examples</h3>
+          <p>These examples show how the metric is used in practical MOS sensor AI studies.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Useful for detecting low-frequency target gases such as ethylene among many background VOC samples.</li>
+<li>Useful when missing H₂ or NO₂ is dangerous, but false alarms are also problematic.</li>
+<li>Macro-F1 is preferred when every gas class is equally important.</li>
+        </ul>
+        <div class="note good">
+          <strong>Practical advice:</strong> Report metrics together, not alone. A reliable MOS-AI model should show strong F1-score,
+          acceptable AUC-ROC, low false positives, and a confusion matrix with limited off-diagonal errors.
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="advanced.html#stage5-validation">← Back to Advanced validation</a>
+      <a class="button" href="intro.html">Restart Course →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Advanced Stage 5 · F1-Score</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

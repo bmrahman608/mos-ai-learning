@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Level | MOS-AI Learning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link " href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link active" href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    <p>100% completed</p>
+  </div>
+</aside>
+
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Advanced Level · Stage 4–5</span>
+      <h2>Train intelligent MOS sensor models and prove they are reliable.</h2>
+      <p>
+        This final page covers model selection, HD-CNN time-series learning, hyperparameter tuning, early stopping,
+        stratified K-fold validation, F1-score, AUC-ROC, and confusion matrix analysis.
+      </p>
+      <div class="cta-row">
+        <a class="button ghost" href="intermediate.html">← Back to Intermediate</a>
+        <a class="button" href="#workflow">Start Advanced</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Where you are in the roadmap</h3>
+          <p>Now your cleaned, feature-rich, balanced dataset is ready for model training and validation.</p>
+        </div>
+      </div>
+      <div class="path-row">
+        <a class="path-card" href="basic.html" aria-label="Open Basic level page">
+          <b>Basic</b>
+          <p>Clean raw sensor response and prepare comparable signals.</p>
+        </a>
+        <a class="path-card" href="intermediate.html" aria-label="Open Intermediate level page">
+          <b>Intermediate</b>
+          <p>Extract meaningful descriptors and balance the dataset.</p>
+        </a>
+        <a class="path-card active" href="advanced.html" aria-label="Open Advanced level page">
+          <b>Advanced</b>
+          <p>Train, optimize, and validate models for sensor deployment.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-head">
+        <div>
+          <h3>Stage 4 — Model Selection & Training</h3>
+          <p>The best model depends on data size, curve complexity, interpretability needs, and real-time requirements.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-4" id="svm">
+          <div class="stage-number">4</div>
+          <h4>SVM</h4>
+          <p>Strong for small-to-medium feature datasets after good scaling and feature extraction.</p>
+          <div class="tag-row"><a class="tag tag-link" href="svm-small-data.html" title="Open Small data detailed page">Small data</a><a class="tag tag-link" href="svm-feature-vectors.html" title="Open Feature vectors detailed page">Feature vectors</a><a class="tag tag-link" href="svm-clear-boundaries.html" title="Open Clear boundaries detailed page">Clear boundaries</a></div><div class="note good"><strong>New:</strong> Click each SVM tag to open a detailed page.</div>
+        </div>
+        <div class="card span-4" id="random-forest">
+          <div class="stage-number">4</div>
+          <h4>Random Forest</h4>
+          <p>Useful when you want feature importance and robust classification without deep learning complexity.</p>
+          <div class="tag-row"><a class="tag tag-link" href="rf-interpretable.html" title="Open Interpretable detailed page">Interpretable</a><a class="tag tag-link" href="rf-robust.html" title="Open Robust detailed page">Robust</a><a class="tag tag-link" href="rf-feature-ranking.html" title="Open Feature ranking detailed page">Feature ranking</a></div><div class="note good"><strong>New:</strong> Click each Random Forest tag to open a detailed page.</div>
+        </div>
+        <div class="card span-4" id="hd-cnn">
+          <div class="stage-number">4</div>
+          <h4>HD-CNN</h4>
+          <p>Recommended for complex or real-time MOS time-series classification because it learns hierarchical curve features.</p>
+          <div class="tag-row"><a class="tag tag-link" href="hdcnn-time-series.html" title="Open Time-series detailed page">Time-series</a><a class="tag tag-link" href="hdcnn-sensor-array.html" title="Open Sensor array detailed page">Sensor array</a><a class="tag tag-link" href="hdcnn-real-time.html" title="Open Real-time detailed page">Real-time</a></div><div class="note good"><strong>New:</strong> Click each HD-CNN tag to open a detailed page.</div>
+        </div>
+
+        <div class="card span-12">
+          <h4>HD-CNN learning concept</h4>
+          <div class="arch">
+            <div class="arch-box"><b>Input</b><small>Segmented curves</small></div>
+            <div class="arch-box"><b>Conv layer 1</b><small>Local response patterns</small></div>
+            <div class="arch-box"><b>Conv layer 2</b><small>Higher gas signatures</small></div>
+            <div class="arch-box"><b>Dense layer</b><small>Decision formation</small></div>
+            <div class="arch-box"><b>Output</b><small>Gas class probability</small></div>
+          </div>
+          <div class="note"><strong>Non-IT explanation:</strong> HD-CNN first learns small curve shapes, then combines them into larger gas-specific signatures.</div>
+        </div>
+
+        <div class="card span-6" id="hyperparameter-tuning">
+          <h4>Hyperparameter tuning</h4>
+          <a class="tag tag-link" href="hyperparameter-tuning-detail.html" title="Open Hyperparameter tuning detailed page">Open detailed page</a>
+          <p>Tuning adjusts values such as SVM C/gamma, Random Forest depth/trees, or CNN learning rate/filter number.</p>
+          <div class="note">The goal is not to get the highest training accuracy. The goal is to improve validation performance without overfitting.</div>
+        </div>
+        <div class="card span-6" id="early-stopping">
+          <h4>Early stopping</h4>
+          <a class="tag tag-link" href="early-stopping-detail.html" title="Open Early stopping detailed page">Open detailed page</a>
+          <p>Early stopping stops deep learning training when validation loss stops improving.</p>
+          <div class="note warning"><strong>Overfitting signal:</strong> Training accuracy improves, but validation accuracy stops improving or becomes worse.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stage5-validation">
+      <div class="section-head">
+        <div>
+          <h3>Stage 5 — Validation & Performance Metrics</h3>
+          <p>A model is scientifically useful only when it works on unseen data.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-6" id="stratified-kfold">
+          <div class="stage-number">5</div>
+          <h4>Stratified K-Fold Cross-Validation</h4>
+          <a class="tag tag-link" href="validation-stratified-kfold.html" title="Open Stratified K-Fold detailed page">Open detailed page</a>
+          <p>Stratified K-Fold keeps the class ratio similar in each fold. This is important for imbalanced gas datasets.</p>
+          <div class="note good"><strong>Recommended for your roadmap:</strong> Stratified K-Fold gives more stable performance estimates than a single train/test split.</div>
+        </div>
+        <span id="auc-roc"></span><div class="card span-6" id="f1-score">
+          <h4>Core metrics</h4>
+          <div class="metric-grid">
+            <a class="metric metric-link" href="metric-f1-score.html" title="Open F1-score detailed page"><strong>F1</strong><small>Precision + recall balance</small></a>
+            <a class="metric metric-link" href="metric-auc-roc.html" title="Open AUC-ROC detailed page"><strong>AUC</strong><small>Class-separation quality</small></a>
+            <a class="metric metric-link" href="metric-confusion-matrix.html" title="Open Confusion Matrix detailed page"><strong>CM</strong><small>Confusion matrix</small></a>
+            <a class="metric metric-link" href="metric-false-positives.html" title="Open False Positive detailed page"><strong>FP</strong><small>False positive risk</small></a>
+          </div>
+          <div class="note good"><strong>New:</strong> Click each core metric to open a detailed validation page.</div>
+        </div>
+
+        <span id="false-positives"></span><div class="card span-12 table-wrap" id="confusion-matrix">
+          <h4>Metric interpretation for MOS gas sensors</h4>
+          <table>
+            <thead><tr><th>Metric</th><th>What it means</th><th>Why it matters in sensor applications</th></tr></thead>
+            <tbody>
+              <tr><td><strong>F1-score</strong></td><td>Balance between precision and recall.</td><td>Useful when both false alarms and missed detections are important.</td></tr>
+              <tr><td><strong>AUC-ROC</strong></td><td>How well the model separates classes across thresholds.</td><td>Important when sensor response varies with concentration or humidity.</td></tr>
+              <tr><td><strong>Confusion matrix</strong></td><td>Shows which gas is mistaken for which gas.</td><td>Directly reveals whether ethanol is confused with ethylene, acetone, or NO₂.</td></tr>
+              <tr><td><strong>False positive rate</strong></td><td>How often the model falsely detects a target gas.</td><td>Critical for alarm systems because false alarms reduce user trust.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="example">
+      <div class="section-head">
+        <div>
+          <h3>Example section</h3>
+          <p>These examples show how to build an HD-CNN model and validate MOS gas classification performance.</p>
+        </div>
+      </div>
+      <div class="example-grid">
+        <div class="example-card">
+          <h4>Example 1 — Simplified HD-CNN</h4>
+          <p>Use Conv1D layers to learn patterns from segmented MOS time-series signals.</p>
+          <pre><code>import tensorflow as tf
+from tensorflow.keras import layers, models
+
+inputs = layers.Input(shape=(300, 4))
+
+x = layers.Conv1D(32, 5, activation="relu", padding="same")(inputs)
+x = layers.BatchNormalization()(x)
+x = layers.MaxPooling1D(2)(x)
+
+x = layers.Conv1D(64, 7, activation="relu", padding="same")(x)
+x = layers.GlobalAveragePooling1D()(x)
+
+outputs = layers.Dense(5, activation="softmax")(x)
+model = models.Model(inputs, outputs)
+
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)</code></pre>
+        </div>
+
+        <div class="example-card">
+          <h4>Example 2 — Validation metrics</h4>
+          <p>Use F1-score, confusion matrix, and AUC-ROC to judge model reliability.</p>
+          <pre><code>from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
+from sklearn.preprocessing import label_binarize
+
+print(classification_report(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))
+
+classes = sorted(set(y_test))
+y_test_bin = label_binarize(y_test, classes=classes)
+
+auc = roc_auc_score(
+    y_test_bin,
+    y_prob,
+    average="macro",
+    multi_class="ovr"
+)
+
+print("Macro AUC-ROC:", auc)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="coding-practice">
+      <div class="section-head">
+        <div>
+          <h3>Coding Practice</h3>
+          <p>Write code for HD-CNN training or validation metrics. The checker will confirm whether the main components are present.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="practice-layout">
+          <div>
+            <label for="challengeSelect"><strong>Select an advanced challenge</strong></label>
+            <select class="challenge-select" id="challengeSelect" data-page="advanced">
+              <option value="advanced_hdcnn">HD-CNN challenge</option>
+              <option value="advanced_validation">Validation metrics challenge</option>
+            </select>
+            <textarea class="practice-editor" id="codeEditor" spellcheck="false"></textarea>
+            <div class="editor-actions">
+              <button id="checkCodeBtn">Check my code</button>
+              <button class="ghost" id="loadHintBtn">Load starter hint</button>
+              <button class="ghost" id="clearCodeBtn">Clear</button>
+            </div>
+          </div>
+          <div>
+            <h4>Checker result</h4>
+            <div class="result-box" id="checkerResult">
+              Choose a challenge, write code, and press <strong>Check my code</strong>.
+              <div class="note warning">
+                <strong>Important:</strong> This browser checker does not train or execute models. It checks whether the required structure exists.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+<section id="quiz">
+      <div class="section-head">
+        <div>
+          <h3>Advanced level mini quiz</h3>
+          <p>Click the correct answer.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="quiz-item">
+          <strong>1. Which model is most suitable for segmented MOS time-series curves?</strong>
+          <div class="quiz-options">
+            <button class="option" data-correct="false">PCA only</button>
+            <button class="option" data-correct="true">HD-CNN</button>
+            <button class="option" data-correct="false">Manual baseline correction only</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <strong>2. What is the main role of the confusion matrix?</strong>
+          <div class="quiz-options">
+            <button class="option" data-correct="false">To standardize all features.</button>
+            <button class="option" data-correct="true">To show which gas classes are being misclassified.</button>
+            <button class="option" data-correct="false">To create synthetic data.</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="intermediate.html">← Previous: Intermediate</a>
+      <a class="button" href="basic.html">Restart Course →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Advanced Level · Stage 4–5</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

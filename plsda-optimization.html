@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLS-DA Optimization in MOS-AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link active" href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link " href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+  <div class="nav-title">Intermediate concept pages</div>
+  <a class="nav-link" href="pca-exploration.html"><span>Exploration</span><small>PCA</small></a>
+  <a class="nav-link" href="pca-cluster-map.html"><span>Cluster Map</span><small>PCA</small></a>
+  <a class="nav-link" href="pca-outlier-check.html"><span>Outlier Check</span><small>PCA</small></a>
+  <a class="nav-link" href="plsda-supervised.html"><span>Supervised</span><small>PLS</small></a>
+  <a class="nav-link" href="plsda-class-separation.html"><span>Class Separation</span><small>PLS</small></a>
+  <a class="nav-link" href="plsda-optimization.html"><span>Optimization</span><small>PLS</small></a>
+  <a class="nav-link" href="feature-smax.html"><span>Smax</span><small>Feat</small></a>
+  <a class="nav-link" href="feature-t90.html"><span>t90</span><small>Feat</small></a>
+  <a class="nav-link" href="feature-slope.html"><span>Slope</span><small>Feat</small></a>
+  <a class="nav-link" href="feature-auc.html"><span>AUC</span><small>Feat</small></a>
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:66%"></div></div>
+    <p>66% completed</p>
+  </div>
+</aside>
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Intermediate Concept · PLS-DA Optimization</span>
+      <h2>Optimization means selecting the best latent-variable structure without overfitting.</h2>
+      <p>PLS-DA optimization involves choosing the number of components, preprocessing method, and validation strategy that gives stable classification performance.</p>
+      <div class="cta-row">
+        <a class="button ghost" href="intermediate.html#workflow">← Back to Intermediate</a>
+        <a class="button" href="#meaning">Learn this concept</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Intermediate concept navigator</h3>
+          <p>Move between PCA, PLS-DA, and feature-extraction concept pages.</p>
+        </div>
+      </div>
+      <div class="intermediate-concept-map">
+        <a class="intermediate-concept-card" href="pca-exploration.html"><b>Exploration</b><span>PCA</span></a>
+<a class="intermediate-concept-card" href="pca-cluster-map.html"><b>Cluster Map</b><span>PCA</span></a>
+<a class="intermediate-concept-card" href="pca-outlier-check.html"><b>Outlier Check</b><span>PCA</span></a>
+<a class="intermediate-concept-card" href="plsda-supervised.html"><b>Supervised</b><span>PLS-DA</span></a>
+<a class="intermediate-concept-card" href="plsda-class-separation.html"><b>Class Separation</b><span>PLS-DA</span></a>
+<a class="intermediate-concept-card active" href="plsda-optimization.html"><b>Optimization</b><span>PLS-DA</span></a>
+<a class="intermediate-concept-card" href="feature-smax.html"><b>Smax</b><span>Feature</span></a>
+<a class="intermediate-concept-card" href="feature-t90.html"><b>t90</b><span>Feature</span></a>
+<a class="intermediate-concept-card" href="feature-slope.html"><b>Slope</b><span>Feature</span></a>
+<a class="intermediate-concept-card" href="feature-auc.html"><b>AUC</b><span>Feature</span></a>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <div class="section-head">
+        <div>
+          <h3>Meaning and use in MOS-AI</h3>
+          <p><span class="method-badge">PLS-DA</span></p>
+        </div>
+      </div>
+
+      <div class="grid">
+        
+        <div class="card span-6">
+          <h4>What optimization means</h4>
+          <p>Optimization is the process of choosing model settings that improve validation performance rather than only training performance.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Why it matters in MOS technology</h4>
+          <p>Small gas-sensor datasets are vulnerable to overfitting. A model may appear excellent during training but fail on new humidity, concentration, or sensor-day conditions.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>How to use it</h4>
+          <p>Test different numbers of latent variables using Stratified K-Fold cross-validation and compare macro-F1, balanced accuracy, and confusion matrices.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Common mistake</h4>
+          <p>Using too many latent variables can fit noise, drift, or experimental artifacts rather than true gas-selective behavior.</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Useful formulas or interpretation rules</h3>
+          <p>Use these when converting the concept into numerical analysis or AI input.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="formula">Choose n_components using cross-validation</div>
+<div class="formula">Maximize macro-F1 or balanced accuracy</div>
+<div class="formula">Minimize confusion between target and interfering gases</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>How this supports AI modeling</h3>
+          <p>These are the practical ways this concept improves MOS sensor machine learning.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Select optimal latent variables</li>
+<li>Reduce overfitting</li>
+<li>Compare preprocessing methods</li>
+<li>Improve robust classification</li>
+        </ul>
+        <div class="note good">
+          <strong>Practical advice:</strong> Always connect visual interpretation with validation metrics.
+          Good PCA or PLS-DA separation should be confirmed using F1-score, AUC-ROC, and a confusion matrix.
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="intermediate.html#workflow">← Back to Intermediate</a>
+      <a class="button" href="advanced.html">Continue to Advanced →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Intermediate Concept · PLS-DA</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

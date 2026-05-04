@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intermediate Level | MOS-AI Learning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link active" href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link " href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:66%"></div></div>
+    <p>66% completed</p>
+  </div>
+</aside>
+
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Intermediate Level · Stage 2–3</span>
+      <h2>Turn MOS curves into powerful features and balanced datasets.</h2>
+      <p>
+        This page covers PCA, PLS-DA, feature extraction, ADASYN/SMOTE class balancing, and leakage-safe pipeline setup.
+        This is the bridge between raw sensor signals and reliable machine learning.
+      </p>
+      <div class="cta-row">
+        <a class="button ghost" href="basic.html">← Back to Basic</a>
+        <a class="button" href="#workflow">Start Intermediate</a>
+        <a class="button ghost" href="advanced.html">Next: Advanced →</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Where you are in the roadmap</h3>
+          <p>At this point, your raw MOS data should already be cleaned and standardized.</p>
+        </div>
+      </div>
+      <div class="path-row">
+        <a class="path-card" href="basic.html" aria-label="Open Basic level page">
+          <b>Basic</b>
+          <p>Clean raw sensor response and prepare comparable signals.</p>
+        </a>
+        <a class="path-card active" href="intermediate.html" aria-label="Open Intermediate level page">
+          <b>Intermediate</b>
+          <p>Extract meaningful descriptors and balance the dataset.</p>
+        </a>
+        <a class="path-card" href="advanced.html" aria-label="Open Advanced level page">
+          <b>Advanced</b>
+          <p>Train, optimize, and validate models for sensor deployment.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-head">
+        <div>
+          <h3>Stage 2 — Feature Engineering & Dimensionality Reduction</h3>
+          <p>This stage compresses complex MOS sensor curves into meaningful information that models can understand.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-4" id="pca">
+          <div class="stage-number">2</div>
+          <h4>PCA: unsupervised visualization</h4>
+          <p>PCA helps you see whether gas groups naturally separate without using the gas labels to guide the separation.</p>
+          <div class="tag-row"><a class="tag tag-link" href="pca-exploration.html" title="Open Exploration detailed page">Exploration</a><a class="tag tag-link" href="pca-cluster-map.html" title="Open Cluster map detailed page">Cluster map</a><a class="tag tag-link" href="pca-outlier-check.html" title="Open Outlier check detailed page">Outlier check</a></div><div class="note good"><strong>New:</strong> Click each PCA tag to open a detailed page.</div>
+        </div>
+
+        <div class="card span-4" id="pls-da">
+          <div class="stage-number">2</div>
+          <h4>PLS-DA: supervised optimization</h4>
+          <p>PLS-DA uses labels while reducing dimensions, so it is useful when the goal is classification-oriented separation.</p>
+          <div class="tag-row"><a class="tag tag-link" href="plsda-supervised.html" title="Open Supervised detailed page">Supervised</a><a class="tag tag-link" href="plsda-class-separation.html" title="Open Class separation detailed page">Class separation</a><a class="tag tag-link" href="plsda-optimization.html" title="Open Optimization detailed page">Optimization</a></div><div class="note good"><strong>New:</strong> Click each PLS-DA tag to open a detailed page.</div>
+        </div>
+
+        <div class="card span-4" id="feature-extraction">
+          <div class="stage-number">2</div>
+          <h4>Feature extraction</h4>
+          <p>Extract values such as maximum response, t90, recovery time, slope, steady-state response, and area under the curve.</p>
+          <div class="tag-row"><a class="tag tag-link" href="feature-smax.html" title="Open Smax detailed page">Smax</a><a class="tag tag-link" href="feature-t90.html" title="Open t90 detailed page">t90</a><a class="tag tag-link" href="feature-slope.html" title="Open Slope detailed page">Slope</a><a class="tag tag-link" href="feature-auc.html" title="Open AUC detailed page">AUC</a></div><div class="note good"><strong>New:</strong> Click each feature tag to open a detailed page.</div>
+        </div>
+
+        <div class="card span-7" id="dimensionality-reduction">
+          <h4>Visual concept: gas clusters after PCA/PLS-DA</h4>
+          <svg class="cluster-svg" viewBox="0 0 620 320" role="img" aria-label="Mock gas clusters">
+            <line class="axis" x1="60" y1="260" x2="565" y2="260"></line>
+            <line class="axis" x1="60" y1="40" x2="60" y2="260"></line>
+            <text x="520" y="292" fill="#a9b8cc">Component 1</text>
+            <text x="12" y="52" fill="#a9b8cc">Component 2</text>
+            <circle class="cluster-a" cx="160" cy="120" r="9"/><circle class="cluster-a" cx="182" cy="132" r="9"/><circle class="cluster-a" cx="148" cy="145" r="9"/><circle class="cluster-a" cx="190" cy="105" r="9"/>
+            <circle class="cluster-b" cx="330" cy="170" r="9"/><circle class="cluster-b" cx="355" cy="160" r="9"/><circle class="cluster-b" cx="340" cy="195" r="9"/><circle class="cluster-b" cx="370" cy="182" r="9"/>
+            <circle class="cluster-c" cx="470" cy="95" r="9"/><circle class="cluster-c" cx="495" cy="115" r="9"/><circle class="cluster-c" cx="455" cy="125" r="9"/><circle class="cluster-c" cx="505" cy="85" r="9"/>
+            <circle class="cluster-d" cx="250" cy="225" r="9"/><circle class="cluster-d" cx="275" cy="232" r="9"/><circle class="cluster-d" cx="225" cy="218" r="9"/><circle class="cluster-d" cx="260" cy="205" r="9"/>
+            <text x="120" y="82" fill="#5dd8ff">NO₂</text>
+            <text x="350" y="150" fill="#9ef7c1">Ethanol</text>
+            <text x="448" y="70" fill="#ffcf70">Acetone</text>
+            <text x="205" y="246" fill="#ff7b9c">Ethylene</text>
+          </svg>
+        </div>
+
+        <div class="card span-5">
+          <h4>How to interpret the plot</h4>
+          <p>If clusters are clearly separated, the sensor array has useful selectivity. If clusters overlap, you may need better features, better preprocessing, more sensors, or a more advanced classifier.</p>
+          <div class="note good"><strong>PCA:</strong> Good for checking natural separation.</div>
+          <div class="note"><strong>PLS-DA:</strong> Better for supervised class optimization.</div>
+          <div class="note warning"><strong>Warning:</strong> Clean cluster plots do not replace cross-validation.</div>
+        </div>
+
+        <div class="card span-12 table-wrap">
+          <h4>Feature extraction guide</h4>
+          <table>
+            <thead><tr><th>Feature</th><th>Meaning</th><th>Why it helps MOS-AI</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Maximum response</strong></td><td>Largest change after gas exposure.</td><td>Strongly related to gas concentration and sensitivity.</td></tr>
+              <tr><td><strong>t90 response time</strong></td><td>Time to reach 90% of final response.</td><td>Captures kinetic differences between gases.</td></tr>
+              <tr><td><strong>Recovery time</strong></td><td>Time required to return near baseline.</td><td>Helps distinguish gases with slow desorption or strong surface binding.</td></tr>
+              <tr><td><strong>Slope</strong></td><td>Rate of signal increase or decrease.</td><td>Useful when gases have similar maximum responses but different kinetics.</td></tr>
+              <tr><td><strong>AUC</strong></td><td>Area under the response curve.</td><td>Summarizes total exposure-response behavior.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Stage 3 — Dataset Preparation & Class Balancing</h3>
+          <p>When gas classes are imbalanced, the model may become biased toward the majority class.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <span id="smote"></span><span id="class-balancing"></span><div class="card span-6" id="adasyn">
+          <div class="stage-number">3</div>
+          <h4>SMOTE vs ADASYN</h4>
+          <p>SMOTE creates synthetic minority samples between existing minority samples. ADASYN creates more synthetic samples near difficult decision regions.</p>
+          <div class="note good"><strong>Recommended for your roadmap:</strong> ADASYN is useful when minority gases are difficult to classify or overlap with other gases.</div>
+        </div>
+        <div class="card span-6" id="pipeline-setup">
+          <div class="stage-number">3</div>
+          <h4>Pipeline setup</h4>
+          <p>A pipeline keeps scaling, sampling, feature reduction, and classification in the correct order during cross-validation.</p>
+          <div class="note warning"><strong>Critical rule:</strong> Do not apply ADASYN to the full dataset before splitting. That causes data leakage.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="example">
+      <div class="section-head">
+        <div>
+          <h3>Example section</h3>
+          <p>These examples show how feature-based MOS sensor data can be analyzed using PCA, PLS-DA, and ADASYN.</p>
+        </div>
+      </div>
+      <div class="example-grid">
+        <div class="example-card">
+          <h4>Example 1 — PCA visualization</h4>
+          <p>Use PCA to check whether gas classes naturally form separate clusters.</p>
+          <pre><code>import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+df = pd.read_csv("mos_features.csv")
+X = df.drop(columns=["gas"])
+y = df["gas"]
+
+X_scaled = StandardScaler().fit_transform(X)
+
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_scaled)
+
+print(pca.explained_variance_ratio_)</code></pre>
+        </div>
+
+        <div class="example-card">
+          <h4>Example 2 — ADASYN inside a pipeline</h4>
+          <p>Use ADASYN inside the training workflow to avoid data leakage.</p>
+          <pre><code>from imblearn.pipeline import Pipeline
+from imblearn.over_sampling import ADASYN
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+pipe = Pipeline([
+    ("scale", StandardScaler()),
+    ("adasyn", ADASYN(random_state=42)),
+    ("model", SVC(kernel="rbf", probability=True))
+])</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="coding-practice">
+      <div class="section-head">
+        <div>
+          <h3>Coding Practice</h3>
+          <p>Write the core code for PCA, PLS-DA, or ADASYN. The checker will confirm whether required components are present.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="practice-layout">
+          <div>
+            <label for="challengeSelect"><strong>Select an intermediate challenge</strong></label>
+            <select class="challenge-select" id="challengeSelect" data-page="intermediate">
+              <option value="intermediate_pca">PCA challenge</option>
+              <option value="intermediate_plsda">PLS-DA challenge</option>
+              <option value="intermediate_adasyn">ADASYN pipeline challenge</option>
+            </select>
+            <textarea class="practice-editor" id="codeEditor" spellcheck="false"></textarea>
+            <div class="editor-actions">
+              <button id="checkCodeBtn">Check my code</button>
+              <button class="ghost" id="loadHintBtn">Load starter hint</button>
+              <button class="ghost" id="clearCodeBtn">Clear</button>
+            </div>
+          </div>
+          <div>
+            <h4>Checker result</h4>
+            <div class="result-box" id="checkerResult">
+              Choose a challenge, write code, and press <strong>Check my code</strong>.
+              <div class="note warning">
+                <strong>Important:</strong> This browser checker does not execute Python. It checks for the required workflow logic.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+<section id="quiz">
+      <div class="section-head">
+        <div>
+          <h3>Intermediate level mini quiz</h3>
+          <p>Click the correct answer.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="quiz-item">
+          <strong>1. Which method is more suitable for supervised class-separation optimization?</strong>
+          <div class="quiz-options">
+            <button class="option" data-correct="false">PCA</button>
+            <button class="option" data-correct="true">PLS-DA</button>
+            <button class="option" data-correct="false">Raw baseline only</button>
+          </div>
+        </div>
+        <div class="quiz-item">
+          <strong>2. Why should ADASYN be used inside the training fold only?</strong>
+          <div class="quiz-options">
+            <button class="option" data-correct="true">To prevent synthetic samples from leaking into validation data.</button>
+            <button class="option" data-correct="false">To remove the need for class labels.</button>
+            <button class="option" data-correct="false">To make PCA unnecessary in every case.</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="basic.html">← Previous: Basic</a>
+      <a class="button" href="advanced.html">Next: Advanced →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Intermediate Level · Stage 2–3</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

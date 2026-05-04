@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>False Positives in MOS Gas Alarms</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link " href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link active" href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+  <div class="nav-title">Advanced Stage 5 pages</div>
+  <a class="nav-link" href="validation-stratified-kfold.html"><span>Stratified K-Fold</span><small>CV</small></a>
+  <a class="nav-link" href="metric-f1-score.html"><span>F1-Score</span><small>F1</small></a>
+  <a class="nav-link" href="metric-auc-roc.html"><span>AUC-ROC</span><small>AUC</small></a>
+  <a class="nav-link" href="metric-confusion-matrix.html"><span>Confusion Matrix</span><small>CM</small></a>
+  <a class="nav-link" href="metric-false-positives.html"><span>False Positives</span><small>FP</small></a>
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    <p>100% completed</p>
+  </div>
+</aside>
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Advanced Stage 5 · Risk Metric</span>
+      <h2>False positives are wrong target-gas alarms.</h2>
+      <p>In MOS gas-sensor deployment, false positives are critical because repeated false alarms reduce user trust and can trigger unnecessary shutdowns.</p>
+      <div class="cta-row">
+        <a class="button ghost" href="advanced.html#stage5-validation">← Back to Advanced validation</a>
+        <a class="button" href="#meaning">Learn this metric</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Advanced Stage 5 metric navigator</h3>
+          <p>Move between validation and performance-metric detail pages.</p>
+        </div>
+      </div>
+      <div class="validation-concept-map">
+        <a class="validation-concept-card" href="validation-stratified-kfold.html"><b>Stratified K-Fold</b><span>CV</span></a>
+<a class="validation-concept-card" href="metric-f1-score.html"><b>F1-Score</b><span>Metric</span></a>
+<a class="validation-concept-card" href="metric-auc-roc.html"><b>AUC-ROC</b><span>Metric</span></a>
+<a class="validation-concept-card" href="metric-confusion-matrix.html"><b>Confusion Matrix</b><span>Metric</span></a>
+<a class="validation-concept-card active" href="metric-false-positives.html"><b>False Positives</b><span>Risk</span></a>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <div class="section-head">
+        <div>
+          <h3>Meaning and use in MOS-AI validation</h3>
+          <p><span class="validation-badge">False Positives</span></p>
+        </div>
+      </div>
+      <div class="grid">
+        
+        <div class="card span-6">
+          <h4>What it means</h4>
+          <p>A false positive occurs when the model predicts the target gas even though the target gas is not actually present.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Why it matters in MOS technology</h4>
+          <p>MOS sensors have cross-sensitivity. Interfering gases, humidity drift, or baseline instability can cause the model to falsely detect the target gas.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>How to use it</h4>
+          <p>Monitor the false positive rate for the most important target class. Use the confusion matrix to identify which interfering gases generate false alarms.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Common mistake</h4>
+          <p>A model with high recall may still be unacceptable if it produces too many false alarms. Safety systems need both sensitivity and trustworthiness.</p>
+        </div>
+        
+        
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Formulas and interpretation rules</h3>
+          <p>Use these rules when reporting MOS gas-classification performance.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="formula">False Positive Rate = FP / (FP + TN)</div>
+<div class="formula">Precision decreases when FP increases</div>
+<div class="formula">Alarm reliability requires low FP and high recall</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>MOS sensor examples</h3>
+          <p>These examples show how the metric is used in practical MOS sensor AI studies.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Ethanol or acetone falsely detected as ethylene in fruit-storage monitoring.</li>
+<li>Humidity drift falsely detected as target gas.</li>
+<li>Background VOCs falsely triggering a hazardous gas alarm.</li>
+        </ul>
+        <div class="note good">
+          <strong>Practical advice:</strong> Report metrics together, not alone. A reliable MOS-AI model should show strong F1-score,
+          acceptable AUC-ROC, low false positives, and a confusion matrix with limited off-diagonal errors.
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="advanced.html#stage5-validation">← Back to Advanced validation</a>
+      <a class="button" href="intro.html">Restart Course →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Advanced Stage 5 · False Positives</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

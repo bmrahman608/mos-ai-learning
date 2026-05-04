@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCA Exploration in MOS-AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link " href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link active" href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link " href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+  <div class="nav-title">Intermediate concept pages</div>
+  <a class="nav-link" href="pca-exploration.html"><span>Exploration</span><small>PCA</small></a>
+  <a class="nav-link" href="pca-cluster-map.html"><span>Cluster Map</span><small>PCA</small></a>
+  <a class="nav-link" href="pca-outlier-check.html"><span>Outlier Check</span><small>PCA</small></a>
+  <a class="nav-link" href="plsda-supervised.html"><span>Supervised</span><small>PLS</small></a>
+  <a class="nav-link" href="plsda-class-separation.html"><span>Class Separation</span><small>PLS</small></a>
+  <a class="nav-link" href="plsda-optimization.html"><span>Optimization</span><small>PLS</small></a>
+  <a class="nav-link" href="feature-smax.html"><span>Smax</span><small>Feat</small></a>
+  <a class="nav-link" href="feature-t90.html"><span>t90</span><small>Feat</small></a>
+  <a class="nav-link" href="feature-slope.html"><span>Slope</span><small>Feat</small></a>
+  <a class="nav-link" href="feature-auc.html"><span>AUC</span><small>Feat</small></a>
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:66%"></div></div>
+    <p>66% completed</p>
+  </div>
+</aside>
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Intermediate Concept · PCA Exploration</span>
+      <h2>Exploration means using PCA to understand the dataset before modeling.</h2>
+      <p>In MOS sensor analysis, PCA exploration helps you inspect whether gas responses naturally show structure, separation, drift, or unusual samples before choosing a classifier.</p>
+      <div class="cta-row">
+        <a class="button ghost" href="intermediate.html#workflow">← Back to Intermediate</a>
+        <a class="button" href="#meaning">Learn this concept</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Intermediate concept navigator</h3>
+          <p>Move between PCA, PLS-DA, and feature-extraction concept pages.</p>
+        </div>
+      </div>
+      <div class="intermediate-concept-map">
+        <a class="intermediate-concept-card active" href="pca-exploration.html"><b>Exploration</b><span>PCA</span></a>
+<a class="intermediate-concept-card" href="pca-cluster-map.html"><b>Cluster Map</b><span>PCA</span></a>
+<a class="intermediate-concept-card" href="pca-outlier-check.html"><b>Outlier Check</b><span>PCA</span></a>
+<a class="intermediate-concept-card" href="plsda-supervised.html"><b>Supervised</b><span>PLS-DA</span></a>
+<a class="intermediate-concept-card" href="plsda-class-separation.html"><b>Class Separation</b><span>PLS-DA</span></a>
+<a class="intermediate-concept-card" href="plsda-optimization.html"><b>Optimization</b><span>PLS-DA</span></a>
+<a class="intermediate-concept-card" href="feature-smax.html"><b>Smax</b><span>Feature</span></a>
+<a class="intermediate-concept-card" href="feature-t90.html"><b>t90</b><span>Feature</span></a>
+<a class="intermediate-concept-card" href="feature-slope.html"><b>Slope</b><span>Feature</span></a>
+<a class="intermediate-concept-card" href="feature-auc.html"><b>AUC</b><span>Feature</span></a>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <div class="section-head">
+        <div>
+          <h3>Meaning and use in MOS-AI</h3>
+          <p><span class="method-badge">PCA</span></p>
+        </div>
+      </div>
+
+      <div class="grid">
+        
+        <div class="card span-6">
+          <h4>What exploration means</h4>
+          <p>Exploration is the first visual inspection step. You use PCA scores to see if gas classes form groups, if concentration changes follow a trend, or if humidity shifts the dataset.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Why it matters in MOS technology</h4>
+          <p>MOS sensor arrays are affected by material selectivity, operating temperature, humidity, and drift. PCA exploration helps you see these effects before training a model.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>How to use it</h4>
+          <p>Plot PC1 versus PC2, color the points by gas label, and optionally use marker size or shape for concentration, humidity, or measurement day.</p>
+        </div>
+        
+
+        <div class="card span-6">
+          <h4>Common mistake</h4>
+          <p>A good-looking PCA plot does not prove classification performance. PCA is mainly exploratory unless combined with validation and classification.</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Useful formulas or interpretation rules</h3>
+          <p>Use these when converting the concept into numerical analysis or AI input.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="formula">Explained variance ratio of PC1, PC2, PC3</div>
+<div class="formula">PCA score plot: sample position in low-dimensional space</div>
+<div class="formula">PCA loading plot: feature contribution to each component</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>How this supports AI modeling</h3>
+          <p>These are the practical ways this concept improves MOS sensor machine learning.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Find class trends before modeling</li>
+<li>Detect unstable sensor runs</li>
+<li>Decide whether feature engineering is needed</li>
+<li>Check whether humidity or time drift dominates separation</li>
+        </ul>
+        <div class="note good">
+          <strong>Practical advice:</strong> Always connect visual interpretation with validation metrics.
+          Good PCA or PLS-DA separation should be confirmed using F1-score, AUC-ROC, and a confusion matrix.
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="intermediate.html#workflow">← Back to Intermediate</a>
+      <a class="button" href="advanced.html">Continue to Advanced →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · Intermediate Concept · PCA</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

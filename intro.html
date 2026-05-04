@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The MOS-AI Development Stages</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-shell">
+  
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>MOS-AI Learning</h1>
+      <p>Metal oxide sensors × machine learning</p>
+    </div>
+  </div>
+
+  <div class="nav-title">Sequential pages</div>
+  <a class="nav-link active" href="intro.html"><span>Beginning</span><small>Roadmap</small></a>
+<a class="nav-link " href="basic.html"><span>Basic</span><small>Stage 1</small></a>
+<a class="nav-link " href="intermediate.html"><span>Intermediate</span><small>Stage 2–3</small></a>
+<a class="nav-link " href="advanced.html"><span>Advanced</span><small>Stage 4–5</small></a>
+
+
+  <div class="progress-box">
+    <strong>Course progress</strong>
+    <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+    <p>0% completed</p>
+  </div>
+</aside>
+
+  <main class="main">
+    <section class="hero" id="concept">
+      <span class="pill">Opening Page · Full Development Roadmap</span>
+      <h2>The MOS-AI Development Stages</h2>
+      <p>
+        This learning website explains how a non-IT researcher can become proficient in AI development for
+        Metal Oxide Semiconductor sensor applications. The complete workflow begins with raw gas-sensor data,
+        passes through preprocessing, feature engineering, dataset balancing, model training, and finally ends with
+        scientific validation using reliable performance metrics.
+      </p>
+      <div class="cta-row">
+        <a class="button" href="#stages">View the full stages</a>
+        <a class="button ghost" href="basic.html">Start Basic Level →</a>
+      </div>
+    </section>
+
+    <section id="stages">
+      <div class="section-head">
+        <div>
+          <h3>Complete MOS-AI development flow</h3>
+          <p>
+            Each stage has a specific role. A strong AI model is not built only by selecting an algorithm;
+            it is built by controlling the whole data-to-decision pipeline.
+          </p>
+        </div>
+      </div>
+
+      <div class="stage-timeline">
+        <div class="timeline-item">
+          <div class="timeline-badge">1</div>
+          <div>
+            <h4>Data Acquisition & Pre-processing — The Foundation</h4>
+            <p>
+              Raw data collection, baseline correction, Z-score standardization, and time-series segmentation.
+              This stage converts raw MOS resistance curves into clean and comparable data.
+            </p>
+            <div class="tag-row">
+              <a class="tag tag-link" href="basic.html#raw-data-collection" title="Open Raw Data Collection section">Raw Data Collection</a>
+              <a class="tag tag-link" href="basic.html#baseline-correction" title="Open Baseline Correction section">Baseline Correction</a>
+              <a class="tag tag-link" href="basic.html#standardization" title="Open Standardization section">Standardization</a>
+              <a class="tag tag-link" href="basic.html#time-series-segmentation" title="Open Segmentation section">Segmentation</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-badge">2</div>
+          <div>
+            <h4>Feature Engineering & Dimensionality Reduction — The Filter</h4>
+            <p>
+              PCA, PLS-DA, and feature extraction are used to convert complex sensor responses into compact,
+              meaningful descriptors that reveal gas identity and sensor-array selectivity.
+            </p>
+            <div class="tag-row">
+              <a class="tag tag-link" href="intermediate.html#pca" title="Open PCA section">PCA</a>
+              <a class="tag tag-link" href="intermediate.html#pls-da" title="Open PLS-DA section">PLS-DA</a>
+              <a class="tag tag-link" href="intermediate.html#feature-extraction" title="Open Feature Extraction section">Feature Extraction</a>
+              <a class="tag tag-link" href="intermediate.html#dimensionality-reduction" title="Open Dimensionality Reduction section">Dimensionality Reduction</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-badge">3</div>
+          <div>
+            <h4>Dataset Preparation — The Balancer</h4>
+            <p>
+              Class balancing using ADASYN or SMOTE and leakage-safe pipeline setup ensure that minority gas classes
+              are not ignored and that validation remains scientifically fair.
+            </p>
+            <div class="tag-row">
+              <a class="tag tag-link" href="intermediate.html#adasyn" title="Open ADASYN section">ADASYN</a>
+              <a class="tag tag-link" href="intermediate.html#smote" title="Open SMOTE section">SMOTE</a>
+              <a class="tag tag-link" href="intermediate.html#pipeline-setup" title="Open Pipeline Setup section">Pipeline Setup</a>
+              <a class="tag tag-link" href="intermediate.html#class-balancing" title="Open Class Balance section">Class Balance</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-badge">4</div>
+          <div>
+            <h4>Model Selection & Training — The Brain</h4>
+            <p>
+              Simple models such as SVM and Random Forest are useful for feature-based datasets, while HD-CNN is
+              more suitable for complex or real-time time-series MOS sensor applications. Hyperparameter tuning and
+              early stopping help control overfitting.
+            </p>
+            <div class="tag-row">
+              <a class="tag tag-link" href="advanced.html#svm" title="Open SVM section">SVM</a>
+              <a class="tag tag-link" href="advanced.html#random-forest" title="Open Random Forest section">Random Forest</a>
+              <a class="tag tag-link" href="advanced.html#hd-cnn" title="Open HD-CNN section">HD-CNN</a>
+              <a class="tag tag-link" href="advanced.html#hyperparameter-tuning" title="Open Hyperparameter Tuning section">Hyperparameter Tuning</a>
+              <a class="tag tag-link" href="advanced.html#early-stopping" title="Open Early Stopping section">Early Stopping</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-badge">5</div>
+          <div>
+            <h4>Validation & Performance Metrics — The Exam</h4>
+            <p>
+              Stratified K-Fold cross-validation, F1-score, AUC-ROC, and confusion matrix analysis are used to
+              confirm whether the trained model is reliable on unseen MOS sensor data.
+            </p>
+            <div class="tag-row">
+              <a class="tag tag-link" href="advanced.html#stratified-kfold" title="Open Stratified K-Fold section">Stratified K-Fold</a>
+              <a class="tag tag-link" href="advanced.html#f1-score" title="Open F1-Score section">F1-Score</a>
+              <a class="tag tag-link" href="advanced.html#auc-roc" title="Open AUC-ROC section">AUC-ROC</a>
+              <a class="tag tag-link" href="advanced.html#confusion-matrix" title="Open Confusion Matrix section">Confusion Matrix</a>
+              <a class="tag tag-link" href="advanced.html#false-positives" title="Open False Positives section">False Positives</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="best">
+      <div class="section-head">
+        <div>
+          <h3>Recommended best-practice stack</h3>
+          <p>
+            For your MOS-AI learning platform, the following methods should be emphasized as the preferred advanced workflow.
+          </p>
+        </div>
+      </div>
+
+      <div class="best-stack">
+        <div class="best-card">
+          <b>PLS-DA</b>
+          <p>Useful for supervised dimensionality reduction and class-separation optimization.</p>
+        </div>
+        <div class="best-card">
+          <b>ADASYN</b>
+          <p>Useful for difficult imbalanced classes because it focuses on harder minority samples.</p>
+        </div>
+        <div class="best-card">
+          <b>HD-CNN</b>
+          <p>Useful for segmented MOS time-series signals and real-time classification tasks.</p>
+        </div>
+        <div class="best-card">
+          <b>Stratified K-Fold</b>
+          <p>Useful for stable validation while preserving gas-class ratios in each fold.</p>
+        </div>
+      </div>
+
+      <div class="note good">
+        <strong>Overall recommended flow:</strong>
+        Clean MOS signal → extract features or segment time-series → optimize with PLS-DA where suitable →
+        balance classes with ADASYN inside the training fold → train HD-CNN for complex time-series learning →
+        validate using Stratified K-Fold, F1-score, AUC-ROC, and confusion matrix.
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="section-head">
+        <div>
+          <h3>How to use this website</h3>
+          <p>
+            The pages are connected in sequence. Start from the Basic page if you are new to AI or sensor-data preprocessing.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-4">
+          <h4>Basic Level</h4>
+          <p>Learn raw data collection, baseline correction, Z-score standardization, and segmentation.</p>
+          <a class="button" href="basic.html">Open Basic →</a>
+        </div>
+        <div class="card span-4">
+          <h4>Intermediate Level</h4>
+          <p>Learn PCA, PLS-DA, feature extraction, ADASYN/SMOTE, and pipeline setup.</p>
+          <a class="button ghost" href="intermediate.html">Open Intermediate →</a>
+        </div>
+        <div class="card span-4">
+          <h4>Advanced Level</h4>
+          <p>Learn SVM, Random Forest, HD-CNN, early stopping, validation, and performance metrics.</p>
+          <a class="button ghost" href="advanced.html">Open Advanced →</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav">
+      <a class="button ghost" href="intro.html">Opening Page</a>
+      <a class="button" href="basic.html">Next: Basic Level →</a>
+    </nav>
+
+    <div class="footer">MOS-AI Learning · The MOS-AI Development Stages</div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
